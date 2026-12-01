@@ -904,9 +904,10 @@
 
       switch (state.tool) {
         case 'pen':
-        case 'penBlack':
+        case 'penGreen':
         case 'penBlue':
         case 'penRed':
+        case 'penBlack':
         case 'highlighter': {
           /* рамка выделения и подсветка наведения не должны висеть поверх
              свежего маленького штриха, пока его рисуют */

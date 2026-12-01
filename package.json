@@ -1,13 +1,16 @@
 {
   "name": "doka",
   "productName": "Доска",
-  "version": "3.3.3",
+  "version": "3.3.4",
   "description": "Доска — бесконечная доска для рисования",
   "main": "main.js",
   "author": "Smold2",
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
+    "start": "winapp run winui -p WindowsPackageType=None",
+    "winui:build": "dotnet build winui/Doka.csproj -c Debug",
+    "winui:run": "winapp run winui -p WindowsPackageType=None",
+    "electron:start": "electron .",
     "test": "electron test/smoke.js",
     "icon": "node tools/make-icon-from-png.js",
     "dist": "electron-builder --dir --win --x64 && node tools/postbuild.js && electron-builder --win nsis --prepackaged dist/win-unpacked",

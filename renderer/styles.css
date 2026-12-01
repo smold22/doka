@@ -303,8 +303,10 @@ svg .fill { fill: currentColor; }
 
 /* цвет ручки в нижней панели: иконка той же формы, но своя краска */
 .pen-pick svg { color: var(--pen, #323130); }
+.pen-pick[data-pen="#32CD32"] { --pen: #32CD32; }
 .pen-pick[data-pen="#0000FF"] { --pen: #0000FF; }
 .pen-pick[data-pen="#FF0000"] { --pen: #FF0000; }
+.pen-pick[data-pen="#000000"] { --pen: #000000; }
 
 /* подсказка снизу панели показывается вверх */
 #toolbar-bottom .tool::after {
@@ -331,7 +333,7 @@ svg .fill { fill: currentColor; }
 #stage.tool-pan #board { cursor: grab; }
 #stage.panning #board { cursor: grabbing; }
 #stage.tool-pen #board, #stage.tool-highlighter #board,
-#stage.tool-penBlack #board, #stage.tool-penBlue #board, #stage.tool-penRed #board { cursor: crosshair; }
+#stage.tool-penGreen #board, #stage.tool-penBlue #board, #stage.tool-penRed #board, #stage.tool-penBlack #board { cursor: crosshair; }
 /* курсор ластика — сам нарисованный полупрозрачный круг:
    системный крестик убран, размер круга задаёт слайдер в панели ластика */
 #stage.tool-eraser #board { cursor: none; }

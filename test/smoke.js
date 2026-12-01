@@ -310,16 +310,13 @@ async function testSource() {
     !document.querySelector('.insp-block[data-for="sticky"]'));
   /* палитра чернил задана пользователем */
   const INK_PALETTE = [
-    'Чёрный:#000000', 'Белый:#FFFFFF', 'Серый:#808080', 'Светло-серый:#C0C0C0',
-    'Красный:#FF0000', 'Тёмно-красный:#CC0000', 'Светло-красный:#FF6666', 'Бордовый:#8B0000',
-    'Оранжевый:#FF8000', 'Апельсиновый:#FFA500', 'Тёмно-оранжевый:#CC6600', 'Жёлтый:#FFFF00',
-    'Золотой:#FFD700', 'Лимонный:#FFFACD', 'Зелёный:#00FF00', 'Тёмно-зелёный:#008000',
-    'Светло-зелёный:#90EE90', 'Изумрудный:#006400', 'Синий:#0000FF', 'Тёмно-синий:#0000CC',
-    'Светло-синий:#6666FF', 'Navy:#00008B', 'Голубой:#87CEEB', 'Фиолетовый:#800080',
-    'Светло-фиолетовый:#EE82EE', 'Индиго:#4B0082', 'Коричневый:#A52A2A', 'Шоколадный:#D2691E',
-    'Розовый:#FFC0CB', 'Бирюзовый:#40E0D0',
+    'Чёрный:#000000', 'Серый:#808080', 'Серебряный:#C0C0C0', 'Белый:#FFFFFF',
+    'Тёмно-синий:#000080', 'Синий:#0000FF', 'Голубой:#00BFFF', 'Зелёный:#32CD32',
+    'Жёлто-зелёный:#ADFF2F', 'Оранжевый:#FFA500', 'Жёлтый:#FFFF00', 'Тёмно-красный:#8B0000',
+    'Красный:#FF0000', 'Фиолетовый:#800080', 'Сине-фиолетовый:#8A2BE2', 'Коралловый:#FF7F50',
+    'Бирюзовый:#20B2AA', 'Золотой:#DAA520', 'Оливковый:#6B8E23', 'Розовый:#FF1493',
   ];
-  t('палитра чернил — 29 заданных цветов', () =>
+  t('палитра чернил — 20 заданных цветов', () =>
     document.querySelectorAll('#swatchesInk .swatch').length === INK_PALETTE.length);
   t('палитра чернил совпадает с заданной по порядку и названиям', () => {
     const nodes = Array.from(document.querySelectorAll('#swatchesInk .swatch'));
@@ -336,7 +333,7 @@ t('иконка пера показывает выбранный цвет чер
       const n = parseInt(h.slice(1), 16);
       return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
     };
-    for (const hex of ['#FF0000', '#000000', '#0000FF', '#FFD700', '#800080', '#D2691E', '#40E0D0']) {
+    for (const hex of ['#FF0000', '#000000', '#0000FF', '#DAA520', '#800080', '#6B8E23', '#20B2AA']) {
       document.querySelector(`#swatchesInk .swatch[data-color="${hex}"]`).click();
       if (rgb(penBtn) !== hexToRgb(hex)) return false;
       if (!document.querySelector(`#swatchesInk .swatch[data-color="${hex}"].active`)) return false;
@@ -344,7 +341,7 @@ t('иконка пера показывает выбранный цвет чер
     return true;
   });
 
-  t('палитра маркера — те же 29 заданных цветов, но отдельный список', () => {
+  t('палитра маркера — те же 20 заданных цветов, но отдельный список', () => {
     const hiNodes = Array.from(document.querySelectorAll('#swatchesHi .swatch'));
     const inkNodes = Array.from(document.querySelectorAll('#swatchesInk .swatch'));
     /* набор цветов тот же, но узлы палитр разные — выбор независим */
@@ -356,11 +353,11 @@ t('иконка пера показывает выбранный цвет чер
       hiNodes[0] !== inkNodes[0];
   });
   t('выбор в палитре маркера не двигает палитру чернил', () => {
-    document.querySelector('#swatchesInk .swatch[data-color="#4B0082"]').click();
-    document.querySelector('#swatchesHi .swatch[data-color="#FFD700"]').click();
+    document.querySelector('#swatchesInk .swatch[data-color="#8A2BE2"]').click();
+    document.querySelector('#swatchesHi .swatch[data-color="#DAA520"]').click();
     const ink = document.querySelector('#swatchesInk .swatch.active');
     const hi = document.querySelector('#swatchesHi .swatch.active');
-    return !!ink && !!hi && ink.dataset.color === '#4B0082' && hi.dataset.color === '#FFD700' &&
+    return !!ink && !!hi && ink.dataset.color === '#8A2BE2' && hi.dataset.color === '#DAA520' &&
       document.querySelectorAll('#swatchesInk .swatch.active').length === 1 &&
       document.querySelectorAll('#swatchesHi .swatch.active').length === 1;
   });
@@ -373,7 +370,7 @@ t('иконка пера показывает выбранный цвет чер
       const n = parseInt(h.slice(1), 16);
       return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
     };
-    for (const hex of ['#FFFF00', '#90EE90', '#87CEEB', '#EE82EE', '#FF8000']) {
+    for (const hex of ['#FFFF00', '#ADFF2F', '#00BFFF', '#FF1493', '#FFA500']) {
       document.querySelector(`#swatchesHi .swatch[data-color="${hex}"]`).click();
       if (rgb(hiBtn) !== hexToRgb(hex)) return false;
       if (!document.querySelector(`#swatchesHi .swatch[data-color="${hex}"].active`)) return false;
@@ -383,7 +380,7 @@ t('иконка пера показывает выбранный цвет чер
   });
 
   t('маркер рисует своим цветом, перо — чернилами', () => {
-    document.querySelector('#swatchesHi .swatch[data-color="#87CEEB"]').click();
+    document.querySelector('#swatchesHi .swatch[data-color="#00BFFF"]').click();
     document.querySelector('#swatchesInk .swatch[data-color="#FF0000"]').click();
     store.clear();
     itc.setTool('highlighter');
@@ -393,7 +390,7 @@ t('иконка пера показывает выбранный цвет чер
     gesture(toScreen({ x: -200, y: 140 }), toScreen({ x: -60, y: 190 }));
     const penStroke = store.items[store.items.length - 1];
     return store.items.length === 2 && hiStroke.kind === 'highlighter' &&
-      hiStroke.color === '#87CEEB' && penStroke.kind === 'pen' &&
+      hiStroke.color === '#00BFFF' && penStroke.kind === 'pen' &&
       penStroke.color === '#FF0000';
   });
   t('образцы цвета круглые, обводка выбора круглая', () => {
@@ -3400,8 +3397,8 @@ t('равносторонний заполняет рамку по высоте 
   t('цвет заливки переживает настройки', () => {
     itc.setTool('fill');
     const saved = st.fillColor;
-    document.querySelector('#swatchesInk .swatch[data-color="#FF8000"]').click();
-    const ok = IB.persist.loadPrefs().fillColor === '#FF8000';
+    document.querySelector('#swatchesInk .swatch[data-color="#FFA500"]').click();
+    const ok = IB.persist.loadPrefs().fillColor === '#FFA500';
     /* возвращаем исходный цвет и записываем его в настройки */
     st.fillColor = saved;
     ui.syncSwatches();
@@ -3898,9 +3895,9 @@ t('равносторонний заполняет рамку по высоте 
     !document.querySelector('#inspector img'));
 
   const penPicks = Array.from(document.querySelectorAll('#toolbar-bottom .pen-pick'));
-  t('в нижней панели три ручки', () => penPicks.length === 3);
-  t('ручки чёрная, синяя и красная', () =>
-    penPicks.map((b) => b.dataset.pen).join(',') === '#000000,#0000FF,#FF0000');
+  t('в нижней панели четыре ручки', () => penPicks.length === 4);
+  t('ручки зелёная, синяя, красная и чёрная', () =>
+    penPicks.map((b) => b.dataset.pen).join(',') === '#32CD32,#0000FF,#FF0000,#000000');
   t('у ручек есть подсказки', () => penPicks.every((b) => b.dataset.tip && b.getAttribute('aria-label')));
   t('иконка ручки — линейный svg 20×20', () =>
     penPicks.every((b) => {
@@ -3918,10 +3915,10 @@ t('равносторонний заполняет рамку по высоте 
     const cs = getComputedStyle(sep);
     return parseFloat(cs.width) === 1 && parseFloat(cs.height) >= 20;
   });
-  /* три ручки — отдельные инструменты с фиксированным цветом */
+  /* ручки — отдельные инструменты с фиксированным цветом */
   t('каждая ручка — отдельный инструмент', () => {
-    const ids = ['penBlack', 'penBlue', 'penRed'];
-    const names = ['Чёрная ручка', 'Синяя ручка', 'Красная ручка'];
+    const ids = ['penGreen', 'penBlue', 'penRed', 'penBlack'];
+    const names = ['Зелёная ручка', 'Синяя ручка', 'Красная ручка', 'Чёрная ручка'];
     const ink = document.getElementById('swatchesInk').closest('.insp-block');
     const thick = Array.from(document.querySelectorAll('.insp-block'))
       .find((b) => (b.dataset.for || '').split(/\s+/).includes('penRed'));
@@ -3943,14 +3940,19 @@ t('равносторонний заполняет рамку по высоте 
     itc.setTool('rect');
     document.querySelector('#swatchesInk .swatch[data-color="#FF0000"]').click();
     if (st.color !== '#FF0000') return 'палитра не применилась: ' + st.color;
+    penPicks[0].click(); /* зелёная ручка */
+    fire('pointerdown', 100, 300);
+    fire('pointermove', 180, 340);
+    fire('pointerup', 180, 340);
+    const green = store.items[store.items.length - 1];
     penPicks[1].click(); /* синяя ручка */
     fire('pointerdown', 200, 300);
     fire('pointermove', 280, 340);
     fire('pointerup', 280, 340);
-    const stroke = store.items[store.items.length - 1];
-    return store.items.length === 1 && stroke.type === 'stroke' && stroke.color === '#0000FF' &&
+    const blue = store.items[store.items.length - 1];
+    return store.items.length === 2 && green.color === '#32CD32' && blue.color === '#0000FF' &&
       st.color === '#FF0000'
-      ? true : `штрихов=${store.items.length} цвет=${stroke && stroke.color} палитра=${st.color}`;
+      ? true : `штрихов=${store.items.length} цвета=${green && green.color},${blue && blue.color} палитра=${st.color}`;
   });
   t('«Перо» рисует цветом палитры и её показывает', () => {
     itc.setTool('pen');

@@ -1,7 +1,8 @@
 # Доска
 
-Бесконечная электронная доска для рисования, заметок и диаграмм на Electron:
-чистый JavaScript и Canvas, без фреймворков и сборщиков.
+Бесконечная электронная доска для рисования, заметок и диаграмм.
+Интерфейс — чистый JavaScript и Canvas без фреймворков и сборщиков;
+нативное окно — WinUI 3, страница загружается в WebView2.
 
 ![Интерфейс Доски](screenshot.png)
 
@@ -33,27 +34,39 @@
   изменении — пустое движение мыши не запускает рисование, а координаты
   в статусе обновляются лишь при смене текста.
 - **Полный экран**: вывод устойчив на современных видеокартах
-  (Electron 44 с Chromium 152, флаги против мерцания проверены на RTX 5050).
+  (WebView2/Chromium; флаги против мерцания проверены на RTX 5050).
 - **Обновления**: «О программе Доска» в меню «Справка» показывает версию
   и проверяет, скачивает и устанавливает новые версии прямо с GitHub.
 
 ## Установка
 
-Скачайте `Doka-Setup-3.3.3.exe` со страницы
+Скачайте `Doka-Setup-3.3.4.exe` со страницы
 [Releases](https://github.com/smold22/doka/releases) и запустите
 установщик.
 
 ## Разработка
 
+Нужны .NET SDK 10, WebView2 Runtime и [WinApp CLI](https://github.com/microsoft/WinAppCli)
+(`winget install Microsoft.WinAppCli --source winget`). Запуск без Visual Studio
+и без Developer Mode — в unpackaged-режиме:
+
 ```bash
-npm install   # зависимости
-npm start     # запуск приложения
-npm test      # 509 автотестов
-npm run dist  # сборка установщика в dist/
+npm install       # зависимости только для тестов и старого установщика
+npm start         # сборка и запуск WinUI 3 + WebView2
+npm run winui:build
+npm test          # 509 автотестов renderer (Electron как тестовый хост)
+npm run dist      # старый NSIS-установщик — совместимость с каналом обновлений
 ```
+
+UI живёт в `renderer/`, нативный хост — в `winui/`: `MainPage` содержит меню и
+WebView2, `HostBridge` реализует тот же контракт `window.inkboard`, что раньше
+обеспечивал `preload.js`, а `HostShim.js` внедряется до загрузки страницы.
+Страница раздаётся через virtual host mapping `doka.local`, localStorage
+хранится в постоянной папке `%LOCALAPPDATA%\Doka\WebView2`.
 
 ## Технологии
 
-Electron, чистый JavaScript, Canvas API.
+WinUI 3 (Windows App SDK), WebView2, чистый JavaScript, Canvas API.
+Electron остаётся только как тестовый хост и для сборки NSIS-установщика.
 
 Лицензия: MIT.
